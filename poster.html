@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The World Today — Sunday, 6 December 2026</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1024px; height: 1024px; }
+  body {
+    font-family: "Liberation Serif", "DejaVu Serif", Georgia, serif;
+    background: #f6f1e6; color: #141414;
+    padding: 22px 26px 18px 26px;
+  }
+  .rule { border: none; border-top: 2px solid #141414; }
+  .rule.thin { border-top-width: 1px; }
+  .rule.double { border-top: 1px solid #141414; border-bottom: 3px solid #141414; height: 6px; }
+
+  /* ---------- masthead ---------- */
+  .masthead { text-align: center; }
+  .masthead .over {
+    font-family: "Liberation Sans", Arial, sans-serif;
+    font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: #555;
+  }
+  .masthead h1 {
+    font-size: 82px; line-height: 0.95; font-weight: 900;
+    letter-spacing: -1px; margin: 4px 0 2px 0;
+  }
+  .masthead .dateline {
+    display: flex; justify-content: space-between;
+    font-family: "Liberation Sans", Arial, sans-serif;
+    font-size: 12.5px; padding: 5px 2px; color: #222;
+  }
+  .masthead .dateline b { font-weight: 700; }
+
+  /* ---------- headline ---------- */
+  .headline-block { text-align: center; padding: 12px 0 10px 0; }
+  .kicker {
+    font-family: "Liberation Sans", Arial, sans-serif;
+    font-size: 12px; font-weight: 700; letter-spacing: 3px;
+    text-transform: uppercase; color: #8c1d18;
+  }
+  .headline-block h2 {
+    font-size: 63px; line-height: 1.02; font-weight: 900; letter-spacing: -0.5px;
+    margin: 5px 0 7px 0;
+  }
+  .deck { font-size: 19px; line-height: 1.3; font-style: italic; color: #262626; }
+
+  /* ---------- lead story ---------- */
+  .lead { display: flex; gap: 18px; padding: 12px 0 12px 0; border-top: 1px solid #141414; }
+  .lead-text { flex: 1.25; }
+  .lead-text p { font-size: 15.5px; line-height: 1.42; text-align: justify; margin-bottom: 8px; }
+  .lead-text p:first-child::first-letter {
+    font-size: 44px; line-height: 0.85; font-weight: 900; float: left;
+    padding: 4px 6px 0 0;
+  }
+  .lead-text .byline {
+    font-family: "Liberation Sans", Arial, sans-serif;
+    font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: #555;
+    margin-bottom: 6px;
+  }
+  .lead-graphic {
+    flex: 1; background: #17233b; color: #f6f1e6; padding: 14px 16px 12px 16px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .lead-graphic .g-title {
+    font-family: "Liberation Sans", Arial, sans-serif;
+    font-size: 11px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase;
+    color: #d8c98a; border-bottom: 1px solid #556; padding-bottom: 6px;
+  }
+  .lead-graphic .timeline {
+    display: flex; align-items: center; justify-content: space-between;
+    margin: 12px 0 4px 0;
+    font-family: "Liberation Sans", Arial, sans-serif;
+  }
+  .lead-graphic .timeline .year { font-size: 26px; font-weight: 900; }
+  .lead-graphic .timeline .arrow { font-size: 22px; color: #d8c98a; letter-spacing: 2px; }
+  .lead-graphic .timeline .span { font-size: 11px; color: #b9c0d4; text-align: center; line-height: 1.3; }
+  .lead-graphic .figures { display: flex; justify-content: space-between; margin-top: 10px; }
+  .lead-graphic .figures div { text-align: center; flex: 1; }
+  .lead-graphic .figures .num { font-size: 34px; font-weight: 900; line-height: 1; }
+  .lead-graphic .figures .lbl {
+    font-family: "Liberation Sans", Arial, sans-serif;
+    font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: #b9c0d4;
+    margin-top: 4px; line-height: 1.35;
+  }
+  .lead-graphic .g-foot {
+    font-size: 12.5px; line-height: 1.4; font-style: italic; color: #d9d4c5;
+    border-top: 1px solid #556; padding-top: 8px; margin-top: 10px;
+  }
+
+  /* ---------- story grid ---------- */
+  .grid { display: flex; gap: 0; border-top: 2px solid #141414; padding-top: 10px; }
+  .grid .col { flex: 1; padding: 0 12px; }
+  .grid .col + .col { border-left: 1px solid #999; }
+  .grid .col:first-child { padding-left: 2px; }
+  .grid .col:last-child { padding-right: 2px; }
+  .story h3 {
+    font-size: 21px; line-height: 1.12; font-weight: 900; margin-bottom: 5px;
+  }
+  .story .tag {
+    font-family: "Liberation Sans", Arial, sans-serif;
+    font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+    color: #8c1d18; margin-bottom: 3px;
+  }
+  .story p { font-size: 13.5px; line-height: 1.38; text-align: justify; }
+  .grid.second { margin-top: 10px; }
+
+  /* ---------- in brief ---------- */
+  .brief { border-top: 2px solid #141414; margin-top: 11px; padding-top: 8px; }
+  .brief h4 {
+    font-family: "Liberation Sans", Arial, sans-serif;
+    font-size: 12px; font-weight: 900; letter-spacing: 3px; text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .brief ul { list-style: none; display: flex; gap: 14px; }
+  .brief li { flex: 1; font-size: 12.5px; line-height: 1.35; text-align: left; }
+  .brief li b { font-family: "Liberation Sans", Arial, sans-serif; font-size: 11px; text-transform: uppercase; }
+
+  /* ---------- ticker + footer ---------- */
+  .ticker {
+    background: #141414; color: #f6f1e6; margin-top: 11px; padding: 8px 10px;
+    font-family: "Liberation Sans", Arial, sans-serif;
+    font-size: 12px; letter-spacing: 0.6px; white-space: nowrap; overflow: hidden;
+  }
+  .ticker b { color: #d8c98a; }
+  .footer {
+    display: flex; justify-content: space-between; padding-top: 7px;
+    font-family: "Liberation Sans", Arial, sans-serif;
+    font-size: 10.5px; color: #555;
+  }
+</style>
+</head>
+<body>
+
+  <!-- masthead -->
+  <div class="masthead">
+    <div class="over">The World in One Page &nbsp;&middot;&nbsp; Sunday Edition</div>
+    <h1>The World Today</h1>
+    <hr class="rule double">
+    <div class="dateline">
+      <span><b>SUNDAY, 6 DECEMBER 2026</b></span>
+      <span>Vol. VII &nbsp;&middot;&nbsp; No. 340</span>
+      <span>Price: One Image &nbsp;&middot;&nbsp; Free</span>
+    </div>
+    <hr class="rule">
+  </div>
+
+  <!-- headline -->
+  <div class="headline-block">
+    <div class="kicker">Fort Hood, Texas &mdash; The 2009 Massacre, 17 Years On</div>
+    <h2>FIRING SQUAD AT FORT HOOD</h2>
+    <div class="deck">Army executes Nidal Hasan, killer of 13 in the 2009 rampage &mdash;
+    the first U.S. military execution in 65 years</div>
+  </div>
+
+  <!-- lead story -->
+  <div class="lead">
+    <div class="lead-text">
+      <div class="byline">By the World Desk &nbsp;&middot;&nbsp; Fort Hood, Texas</div>
+      <p>Former Army Maj. Nidal Malik Hasan was executed by firing squad on
+      Saturday, the U.S. Army said, seventeen years after he shot dead 13
+      people and wounded more than 30 at this base in 2009. He was pronounced
+      dead at 1:17 p.m. local time.</p>
+      <p>The U.S. Supreme Court rejected his final emergency appeal less than
+      an hour before the execution, clearing the way for the sentence a
+      military court handed down in 2013. Hasan, an Army psychiatrist, had
+      admitted the shooting, the deadliest on a U.S. military base.</p>
+      <p>It was the first execution carried out by the U.S. military in 65
+      years, and the first by firing squad since the Second World War.</p>
+    </div>
+    <div class="lead-graphic">
+      <div class="g-title">Justice, Seventeen Years Later</div>
+      <div class="timeline">
+        <span class="year">2009</span>
+        <span class="arrow">&mdash;&mdash;&rsaquo;</span>
+        <span class="span">Military court<br>sentences him<br>in 2013</span>
+        <span class="arrow">&mdash;&mdash;&rsaquo;</span>
+        <span class="year">2026</span>
+      </div>
+      <div class="figures">
+        <div><div class="num">13</div><div class="lbl">Killed in<br>the attack</div></div>
+        <div><div class="num">30+</div><div class="lbl">Wounded<br>in 2009</div></div>
+        <div><div class="num">65</div><div class="lbl">Years since the<br>last execution</div></div>
+      </div>
+      <div class="g-foot">&ldquo;The execution comes less than an hour after the
+      Supreme Court rejected his second emergency request.&rdquo;</div>
+    </div>
+  </div>
+
+  <!-- story grid, row 1 -->
+  <div class="grid">
+    <div class="col story">
+      <div class="tag">Ukraine &middot; Doha Forum</div>
+      <h3>MI6 CHIEF: 600,000 RUSSIAN TROOPS KILLED</h3>
+      <p>More than 600,000 Russian troops have been killed in Ukraine, MI6
+      chief Blaise Metreweli said on Saturday at the Doha Forum &mdash; the
+      highest toll yet given by a Western official. She put total Russian
+      casualties above 1.6 million, with about 50,000 killed or wounded every
+      month, and said the war has now lasted longer than the First World War.</p>
+    </div>
+    <div class="col story">
+      <div class="tag">The Gulf &middot; Doha Forum</div>
+      <h3>A WAY OUT AT HORMUZ?</h3>
+      <p>The Iran-U.S. war can end if Tehran reopens the Strait of Hormuz and
+      Washington accepts Iran&rsquo;s right to enrich uranium for civilian
+      purposes, outgoing U.N. chief Ant&oacute;nio Guterres said on Saturday.
+      &ldquo;There must be freedom of navigation in the Strait of
+      Hormuz,&rdquo; he said, calling for a deal anchored in international law.</p>
+    </div>
+    <div class="col story">
+      <div class="tag">Space &middot; Reuters</div>
+      <h3>CHINA&rsquo;S SHOT FROM ORBIT</h3>
+      <p>China has tested a weapon fired from an orbiting satellite in an
+      attempt to intercept a missile launched from Earth, Reuters reported.
+      Adm. Samuel Paparo, head of U.S. Indo-Pacific Command, called the
+      late-October test &ldquo;brazen&rdquo; on Saturday, warning it
+      &ldquo;lifts the veil on space warfare.&rdquo;</p>
+    </div>
+  </div>
+
+  <!-- story grid, row 2 -->
+  <div class="grid second">
+    <div class="col story">
+      <div class="tag">Washington</div>
+      <h3>WALTZ TAKES THE PODIUM</h3>
+      <p>President Donald Trump has named U.N. Ambassador Mike Waltz as his
+      next White House press secretary, starting 1 January. Waltz, a former
+      Green Beret and national security adviser, fills a post vacant since
+      mid-October.</p>
+    </div>
+    <div class="col story">
+      <div class="tag">Caribbean</div>
+      <h3>LEAFLETS OVER HAVANA</h3>
+      <p>Cuba condemned a small plane that flew over Havana on Friday
+      scattering leaflets calling for free elections, calling it a
+      &ldquo;flagrant violation&rdquo; of its airspace. No group claimed
+      responsibility; the United States said it was not involved.</p>
+    </div>
+    <div class="col story">
+      <div class="tag">The Gulf &middot; Doha Forum</div>
+      <h3>SHARAA TAKES DOHA STAGE</h3>
+      <p>Syria&rsquo;s President Ahmed al-Sharaa arrived in Doha for the Doha
+      Forum, telling delegates that more than three million Syrian refugees
+      and displaced people have returned home since the fall of the Assad
+      government.</p>
+    </div>
+  </div>
+
+  <!-- in brief -->
+  <div class="brief">
+    <h4>In Brief</h4>
+    <ul>
+      <li><b>Culture:</b> Henna joins UNESCO&rsquo;s intangible heritage list &mdash; India&rsquo;s 17th entry.</li>
+      <li><b>Chess:</b> Gukesh draws game eight against Sindarov at the World Championship.</li>
+      <li><b>America:</b> Trump renames California&rsquo;s San Bernardino National Forest after John Wayne.</li>
+      <li><b>Africa:</b> Gambians vote for president amid hardship and a migration debate.</li>
+      <li><b>Weather:</b> Storms threaten the U.S. South on Sunday &mdash; winds to 70 mph, tornadoes possible.</li>
+    </ul>
+  </div>
+
+  <!-- ticker -->
+  <div class="ticker"><b>WIRE &mdash;</b> PUTIN UNLIKELY AT G20, TRUMP SAYS
+  &nbsp;&middot;&nbsp; SPACEX EUTELSAT LAUNCH SLIPS TO MONDAY &nbsp;&middot;&nbsp; AUSTRALIA BRACES FOR 40&deg;C
+  &nbsp;&middot;&nbsp; DOHA: QATAR PUSHES IRAN PEACE EFFORT</div>
+
+  <!-- footer -->
+  <div class="footer">
+    <span>Sources: CNN &middot; Reuters &middot; Associated Press &middot; The Guardian &middot; The Wall Street Journal &middot; Qatar News Agency</span>
+    <span>Compiled Sunday 6 December 2026 &middot; Figures are officials&rsquo; estimates as reported</span>
+  </div>
+
+</body>
+</html>
